@@ -16,7 +16,7 @@ import NotFound from './pages/NotFound';
 
 function App() {
   return (
-  <Router basename="/React8">
+  <Router basename="/">
       <UserProvider>
         <CartProvider>
           <div className="app">

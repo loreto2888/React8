@@ -1,11 +1,13 @@
 import { useState } from 'react';
+import {useUser} from "../context/useUser.jsx";
 
 const Register = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirm, setConfirm] = useState('');
+  const {register} = useUser();
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     if (!email || !password || !confirm) {
       alert('Todos los campos son obligatorios');
@@ -17,6 +19,11 @@ const Register = () => {
     }
     if (password !== confirm) {
       alert('Las contraseñas no coinciden');
+      return;
+    }
+    const respuestaRegister = await register(email, password)
+    if (respuestaRegister !== "OK") {
+      alert(respuestaRegister.error);
       return;
     }
     alert('¡Registro exitoso!');
@@ -43,5 +50,5 @@ const Register = () => {
         </section>
       );
     };
-    
+
     export default Register;

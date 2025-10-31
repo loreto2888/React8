@@ -1,13 +1,14 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
+import {useUser} from "../context/useUser.jsx";
 
 const Profile = () => {
   const navigate = useNavigate();
-  const userEmail = "usuario@pizzeriamamiamia.com"; // Email estático por ahora
+  const {email, logout } = useUser();
 
-  const handleLogout = () => {
-    // Funcionalidad estática por ahora
+  const handleLogout = async () => {
     alert("Sesión cerrada correctamente");
+    await logout();
     navigate('/');
   };
 
@@ -29,7 +30,7 @@ const Profile = () => {
               
               <div className="mb-4">
                 <h6 className="text-muted mb-2">📧 Email:</h6>
-                <p className="lead fw-bold">{userEmail}</p>
+                <p className="lead fw-bold">{email}</p>
               </div>
 
               <div className="mb-4">

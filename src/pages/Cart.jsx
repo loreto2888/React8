@@ -3,8 +3,20 @@ import { useCart } from "../context/useCart";
 import { useUser } from "../context/useUser";
 
 const Cart = () => {
-  const { cart, updateQuantity, total, resetCart } = useCart();
+  const { cart, updateQuantity, total, checkout, resetCart } = useCart();
   const { token } = useUser();
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (cart.length === 0 || !token) return;
+    const checkoutResp = await checkout(cart);
+    if (!checkoutResp) {
+      alert("Error al procesar el pago.");
+      return;
+    }
+    alert(checkoutResp);
+    resetCart();
+  }
 
   return (
     <div style={{ maxWidth: "500px", margin: "40px auto", background: "#fff", padding: "24px", borderRadius: "8px", boxShadow: "0 2px 8px #ccc" }}>
@@ -38,11 +50,7 @@ const Cart = () => {
               cursor: token ? "pointer" : "not-allowed" 
             }}
             disabled={!token}
-            onClick={() => {
-              if (cart.length === 0 || !token) return;
-              alert('¡Compra realizada con éxito!');
-              resetCart();
-            }}
+            onClick={handleSubmit}
           >
             {token ? 'Pagar' : 'Inicia sesión para pagar'}
           </button>

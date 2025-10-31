@@ -1,20 +1,27 @@
 import { useState } from 'react';
+import {useUser} from "../context/useUser.jsx";
 
 const Login = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const {login} = useUser();
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    if (!email || !password) {
-      alert('Todos los campos son obligatorios');
-      return;
-    }
+  const handleSubmit = async (e) => {
+      e.preventDefault();
+      if (!email || !password) {
+          alert('Todos los campos son obligatorios');
+          return;
+      }
     if (password.length < 6) {
       alert('La contraseña debe tener al menos 6 caracteres');
       return;
     }
-    alert('¡Autenticación exitosa!');
+      const respuestaLogin = await login(email, password)
+      if (!respuestaLogin) {
+            alert('Credenciales incorrectas');
+            return;
+      }
+      alert('¡Autenticación exitosa!');
   };
 
   return (
